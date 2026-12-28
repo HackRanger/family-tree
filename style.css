@@ -746,6 +746,39 @@ figcaption {
   background: #ffffff;
 }
 
+.tree-changelog {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 5rem;
+}
+
+.change-date {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1rem 2rem;
+  max-width: 70rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid #d5e0da;
+}
+
+.change-date h3 {
+  color: var(--leaf);
+  font: 700 1rem/1.6 Arial, Helvetica, sans-serif;
+}
+
+.change-date ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  line-height: 1.6;
+}
+
+.change-date li + li {
+  margin-top: 0.8rem;
+}
+
+.change-date li::marker {
+  color: var(--leaf);
+}
+
 .scan-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -895,6 +928,10 @@ figcaption {
 }
 
 @media (max-width: 680px) {
+  .change-date {
+    grid-template-columns: 1fr;
+  }
+
   .hero,
   .tree-section,
   .history,
