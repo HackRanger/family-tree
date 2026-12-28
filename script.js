@@ -145,7 +145,9 @@ const familyTree = {
                                                       id: "pushpa-govind-rao",
                                                       name: "Pushpa",
                                                       subtitle: "Eldest daughter",
-                                                      note: "Pushpa was Govind Rao's second child, born after Seetaram and before Umashankar.",
+                                                      husband: { name: "Ramesh Rao" },
+                                                      married: "around 1975",
+                                                      note: "Pushpa was Govind Rao's second child, born after Seetaram and before Umashankar. She married Ramesh Rao from Shimoga around 1975.",
                                                     },
                                                     {
                                                       id: "umashankar",
@@ -196,7 +198,9 @@ const familyTree = {
                                                       id: "jayanti-govind-rao",
                                                       name: "Jayanti",
                                                       subtitle: "Second daughter",
-                                                      note: "Jayanti was Govind Rao's fifth child, born after Nagaraj and before Shashidhar.",
+                                                      husband: { name: "Ananth Banavara" },
+                                                      married: "2008",
+                                                      note: "Jayanti was Govind Rao's fifth child, born after Nagaraj and before Shashidhar. She married Ananth Banavara from Chikamagalur in 2008.",
                                                     },
                                                     {
                                                       id: "shashidhar-govind-rao",
@@ -210,7 +214,9 @@ const familyTree = {
                                                       id: "sumati-govind-rao",
                                                       name: "Sumati",
                                                       subtitle: "Youngest daughter",
-                                                      note: "Sumati was the youngest of Govind Rao's seven children, born after Shashidhar.",
+                                                      husband: { name: "Muralidhar S" },
+                                                      married: "1996",
+                                                      note: "Sumati was the youngest of Govind Rao's seven children, born after Shashidhar. She married Muralidhar S from Arasikere in 1996.",
                                                     },
                                                   ],
                                                 },
@@ -351,6 +357,10 @@ let selectedId = familyTree.id;
 let zoom = 0.55;
 let query = "";
 
+function spouseOf(person) {
+  return person.wife ?? person.husband;
+}
+
 function flattenTree(person, path = []) {
   const nextPath = [...path, person.name];
   return [
@@ -370,7 +380,7 @@ function layoutTree(person, depth = 0) {
     cursor += child.subtreeWidth + siblingGap;
     return shifted;
   });
-  const height = person.wife ? coupleHeight : nodeHeight;
+  const height = spouseOf(person) ? coupleHeight : nodeHeight;
   return { ...person, children: positionedChildren, subtreeWidth, height, x: subtreeWidth / 2, y: depth * levelGap };
 }
 
@@ -391,7 +401,7 @@ function getMaxDepth(person) {
 }
 
 const people = flattenTree(familyTree);
-const nameCount = people.length + people.filter((person) => person.wife).length;
+const nameCount = people.length + people.filter(spouseOf).length;
 
 function selectedPerson() {
   return people.find((person) => person.id === selectedId) || people[0];
@@ -402,14 +412,15 @@ function matchingIds() {
   if (!normalized) return new Set();
   return new Set(
     people
-      .filter((person) => [person.name, person.wife?.name, person.subtitle, person.note, ...person.tags, person.path.join(" ")].join(" ").toLowerCase().includes(normalized))
+      .filter((person) => [person.name, spouseOf(person)?.name, person.subtitle, person.note, ...person.tags, person.path.join(" ")].join(" ").toLowerCase().includes(normalized))
       .map((person) => person.id),
   );
 }
 
 function renderDetails() {
   const person = selectedPerson();
-  document.getElementById("selected-name").textContent = person.wife ? `${person.name} & ${person.wife.name}` : person.name;
+  const spouse = spouseOf(person);
+  document.getElementById("selected-name").textContent = spouse ? `${person.name} & ${spouse.name}` : person.name;
   document.getElementById("selected-subtitle").textContent = person.subtitle || "";
   document.getElementById("selected-note").textContent = person.note || "This name appears in the handwritten chart. More oral history can be added here as it is recovered.";
   document.getElementById("selected-path").textContent = person.path.join(" -> ");
@@ -431,8 +442,10 @@ function lifeDates(person) {
 function cardContent(person) {
   const lines = [`<span>${escapeHtml(person.name)}</span>`, lifeDates(person)];
   if (person.subtitle) lines.push(`<small>${escapeHtml(person.subtitle)}</small>`);
-  if (person.wife) {
-    lines.push(`<span class="wife-name">Wife: ${escapeHtml(person.wife.name)}</span>`, lifeDates(person.wife));
+  const spouse = spouseOf(person);
+  if (spouse) {
+    const label = person.husband ? "Husband" : "Wife";
+    lines.push(`<span class="spouse-name">${label}: ${escapeHtml(spouse.name)}</span>`, lifeDates(spouse));
     if (person.married) lines.push(`<small>Married: ${escapeHtml(person.married)}</small>`);
   }
   return lines.join("");
