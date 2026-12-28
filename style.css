@@ -833,6 +833,78 @@ figcaption {
   color: #f0c48a;
 }
 
+.shaka-page {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem);
+}
+
+.shaka-page h1 {
+  font-size: 2.75rem;
+}
+
+.shaka-page header p:last-child {
+  margin: 1rem 0 2rem;
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.guide-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.5rem;
+}
+
+.guide-heading h2 {
+  font-size: 2rem;
+}
+
+.guide-heading p {
+  color: #33433a;
+  margin: 0.6rem 0 0;
+  line-height: 1.6;
+}
+
+.guide-heading .hero-actions {
+  margin: 0;
+}
+
+.guide-reader,
+.guide-preview img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+
+.guide-reader {
+  height: 85vh;
+}
+
+.guide-preview {
+  display: none;
+}
+
+@media (max-width: 991px), (pointer: coarse) {
+  .guide-reader {
+    display: none;
+  }
+
+  .guide-preview {
+    display: block;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .site-navbar .nav-link {
+    padding-inline: 0.4rem !important;
+    font-size: 0.875rem;
+  }
+}
+
 .source-hero {
   min-height: 62vh;
   padding: clamp(2rem, 6vw, 5.5rem);
