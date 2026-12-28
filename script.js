@@ -26,9 +26,8 @@ const familyTree = {
                     {
                       id: "purushottam-bapu",
                       name: "Purushottam / Bapu Bhat",
-                      subtitle: "Government surveyor; Bangalore settler",
-                      note: "Remembered as a government surveyor settled on Surveyor Street in Bangalore. Relatives arriving in Bangalore boarded at his house before moving to their own homes.",
-                      tags: ["Bangalore", "Surveyor Street", "Government surveyor"],
+                      subtitle: "Father of Narayan Bhat",
+                      note: "The handwritten chart calls this ancestor Purushottam or Bapu Bhat. A later Bapu Bhat appears as the father of Anant Bhat and Sitaram.",
                       children: [
                         { id: "govind-bhat-side", name: "Govind Bhat", tags: ["Side branch"] },
                         {
@@ -48,9 +47,9 @@ const familyTree = {
                                     {
                                       id: "bapu-bhat",
                                       name: "Babu / Bapu Bhat",
-                                      subtitle: "Son of Purushottam Bhat; government surveyor",
-                                      note: "Family history remembers Babu Bhat, also written as Bapu Bhat, as a son of Purushottam Bhat who worked as a government surveyor and lived on Surveyor Street in Bangalore. Bangalore Mirror's local-history article on Surveyor Street records the broader setting: surveyors connected with Bengaluru's expansion and the street that took its name from them.",
-                                      tags: ["Bangalore", "Surveyor Street", "Government surveyor", "Oral history"],
+                                      subtitle: "Father of Anant and Sitaram",
+                                      note: "Family accounts associate Babu Bhat, also called Bapu Bhat, with Surveyor Street in Bangalore. Shrikrishna Joshi thinks he and several cousins may have worked in the government surveying department. He plans to check this with Babu Bhat's grandchildren.",
+                                      tags: ["Bangalore", "Surveyor Street", "Oral history", "Awaiting confirmation"],
                                       children: [
                                         {
                                           id: "anant-bhat",
@@ -66,7 +65,9 @@ const familyTree = {
                                                   id: "raghunath",
                                                   name: "Raghunath",
                                                   children: [
-                                                    { id: "ashok-ashutosh", name: "Ashok / Ashutosh" },
+                                                    { id: "ashok", name: "Ashok Joshi", children: [
+                                                      { id: "ashutosh", name: "Ashutosh", subtitle: "Son of Ashok Joshi" },
+                                                    ] },
                                                     { id: "anand", name: "Anand" },
                                                     { id: "arun", name: "Arun", children: [{ id: "shirish", name: "Shirish" }] },
                                                   ],
@@ -81,15 +82,24 @@ const familyTree = {
                                         {
                                           id: "sitaram",
                                           name: "Sitaram",
-                                          subtitle: "Your great-great-grandfather",
-                                          note: "Sitaram had two wives. Shankar, Balakrishna and Sundar were sons of the first wife; Dattatraya was son of the second wife.",
-                                          tags: ["Your branch", "Kowad", "Two marriages"],
+                                          subtitle: "Two marriages",
+                                          note: "According to his grandson Shrikrishna Joshi, Shankar was the only child of Sitaram's first marriage. Balakrishna, Sundar, Yamuna Bai, Shakuntala and Dattatraya were children of his second marriage. Both sisters were older than Dattatraya.",
+                                          tags: ["Kowad", "Oral history"],
                                           children: [
-                                            { id: "shankar", name: "Shankar", subtitle: "First wife" },
+                                            {
+                                              id: "shankar",
+                                              name: "Shankar",
+                                              subtitle: "First marriage",
+                                              note: "Shankar had four daughters. Shrikrishna Joshi remembers the youngest as Pushpa. One of the four married into the Badami family of Bangalore. The other three daughters' names are not yet recorded.",
+                                              children: [
+                                                { id: "pushpa", name: "Pushpa", subtitle: "Youngest daughter", note: "Shrikrishna Joshi remembers Pushpa as the youngest of Shankar's four daughters." },
+                                              ],
+                                            },
                                             {
                                               id: "balakrishna",
                                               name: "Balakrishna",
-                                              subtitle: "First wife; your great-grandfather",
+                                              subtitle: "Second marriage",
+                                              note: "Balakrishna was a son of Sitaram's second marriage and the author's great-grandfather.",
                                               tags: ["Your branch", "Mysore"],
                                               children: [
                                                 {
@@ -134,8 +144,62 @@ const familyTree = {
                                                 },
                                               ],
                                             },
-                                            { id: "sundar", name: "Sundar", subtitle: "First wife", children: [{ id: "harish", name: "Harish", children: [{ id: "ganesh-harish", name: "Ganesh" }] }, { id: "suresh", name: "Suresh" }] },
-                                            { id: "dattatraya-sitaram", name: "Dattatraya", subtitle: "Second wife; marked -1984", children: [{ id: "shrikrishna", name: "Shrikrishna", children: [{ id: "anup", name: "Anup" }, { id: "amol", name: "Amol" }] }] },
+                                            {
+                                              id: "sundar",
+                                              name: "Sundar",
+                                              subtitle: "Second marriage",
+                                              note: "Sundar had two sons, Harish and Suresh.",
+                                              children: [
+                                                {
+                                                  id: "harish",
+                                                  name: "Harish",
+                                                  subtitle: "Radio engineer",
+                                                  note: "Shrikrishna Joshi remembers Harish as a well-known radio engineer in Koppa, Chikkamagaluru district.",
+                                                  children: [{ id: "ganesh-harish", name: "Ganesh" }],
+                                                },
+                                                { id: "suresh", name: "Suresh", subtitle: "Indian Army", note: "Suresh, son of Sundar, served in the Indian Army." },
+                                              ],
+                                            },
+                                            {
+                                              id: "yamuna-bai",
+                                              name: "Yamuna Bai",
+                                              subtitle: "Second marriage",
+                                              note: "Shrikrishna Joshi remembers Yamuna Bai as one of his father Dattatraya's two elder sisters.",
+                                            },
+                                            {
+                                              id: "shakuntala",
+                                              name: "Shakuntala",
+                                              subtitle: "Second marriage",
+                                              note: "Shrikrishna Joshi remembers Shakuntala as one of his father Dattatraya's two elder sisters.",
+                                            },
+                                            {
+                                              id: "dattatraya-sitaram",
+                                              name: "Dattatraya",
+                                              subtitle: "Second marriage",
+                                              note: "Dattatraya spent most of his life in Harihar and worked for Mysore Kirloskar. His wife Savitri Bai was known before marriage as Sarala, of the Dev family of Sirsi. The handwritten chart marks his name with '-1984'.",
+                                              tags: ["Harihar", "Mysore Kirloskar"],
+                                              children: [
+                                                {
+                                                  id: "shrikrishna",
+                                                  name: "Shrikrishna Joshi",
+                                                  subtitle: "Son of Dattatraya",
+                                                  note: "Shrikrishna Joshi, son of Dattatraya and Savitri Bai, preserved the handwritten family tree and shared these memories. His wife Meena is from the Bondre family of Miraj. Their sons are Anup and Amol.",
+                                                  tags: ["Family historian", "Oral history"],
+                                                  children: [
+                                                    {
+                                                      id: "anup",
+                                                      name: "Anup",
+                                                      note: "Anup married Meenal Kulkarni from Nagpur. They have a daughter, Janhvi, and a son, Rishabh. The family lives in New Jersey.",
+                                                      children: [
+                                                        { id: "janhvi", name: "Janhvi", subtitle: "Daughter of Anup", note: "Janhvi is the daughter of Anup and Meenal Kulkarni and the sister of Rishabh." },
+                                                        { id: "rishabh", name: "Rishabh", subtitle: "Son of Anup", note: "Rishabh is the son of Anup and Meenal Kulkarni and the brother of Janhvi." },
+                                                      ],
+                                                    },
+                                                    { id: "amol", name: "Amol", note: "Amol, son of Shrikrishna and Meena, married Pratima Dongre from Siddapur." },
+                                                  ],
+                                                },
+                                              ],
+                                            },
                                           ],
                                         },
                                       ],
