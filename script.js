@@ -92,6 +92,9 @@ const familyTree = {
                                               subtitle: "First marriage",
                                               note: "Shankar had four daughters. Shrikrishna Joshi remembers the youngest as Pushpa. One of the four married into the Badami family of Bangalore. The other three daughters' names are not yet recorded.",
                                               children: [
+                                                { id: "shankar-daughter-1", name: "Eldest daughter", placeholder: true, subtitle: "Name not recorded", note: "Shankar's eldest daughter was one of Pushpa's three older sisters." },
+                                                { id: "shankar-daughter-2", name: "Second daughter", placeholder: true, subtitle: "Name not recorded", note: "Shankar's second daughter was one of Pushpa's three older sisters." },
+                                                { id: "shankar-daughter-3", name: "Third daughter", placeholder: true, subtitle: "Name not recorded", note: "Shankar's third daughter was one of Pushpa's three older sisters." },
                                                 { id: "pushpa", name: "Pushpa", subtitle: "Youngest daughter", note: "Shrikrishna Joshi remembers Pushpa as the youngest of Shankar's four daughters." },
                                               ],
                                             },
@@ -403,7 +406,7 @@ function getMaxDepth(person) {
 }
 
 const people = flattenTree(familyTree);
-const nameCount = people.length + people.filter(spouseOf).length;
+const nameCount = people.filter((person) => !person.placeholder).length + people.filter(spouseOf).length;
 
 function selectedPerson() {
   return people.find((person) => person.id === selectedId) || people[0];
