@@ -278,6 +278,12 @@ const familyTree = {
                                                     },
                                                   ],
                                                 },
+                                                {
+                                                  id: "kunda",
+                                                  name: "Kunda",
+                                                  subtitle: "Daughter of Dattatraya",
+                                                  note: "Kunda is Shrikrishna Joshi's sister.",
+                                                },
                                               ],
                                             },
                                           ],
