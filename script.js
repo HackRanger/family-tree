@@ -106,7 +106,9 @@ const familyTree = {
                                                   id: "govind-rao",
                                                   name: "Govind Rao",
                                                   subtitle: "Your grandfather",
-                                                  note: "Govind Rao moved to Mysore. His seven children, from eldest to youngest, were Seetaram, Pushpa, Umashankar, Nagaraj, Jayanti, Shashidhar and Sumati. This branch is recorded from family history.",
+                                                  wife: { name: "Vajaya Bhai", hometown: "Bidadi or Chanapatana" },
+                                                  married: "around 1949",
+                                                  note: "Govind Rao married Vajaya Bhai around 1949. Family accounts place her hometown in either Bidadi or Chanapatana. Govind Rao moved to Mysore. His seven children, from eldest to youngest, were Seetaram, Pushpa, Umashankar, Nagaraj, Jayanti, Shashidhar and Sumati.",
                                                   tags: ["Your branch", "Mysore", "Added history"],
                                                   children: [
                                                     {
