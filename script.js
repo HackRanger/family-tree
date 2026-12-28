@@ -122,6 +122,7 @@ const familyTree = {
                                                     {
                                                       id: "umashankar",
                                                       name: "Umashankar",
+                                                      died: "July 2006",
                                                       subtitle: "Second son; father of Subramanya",
                                                       note: "Umashankar, son of Govind Rao, passed away in July 2006. His son Subramanya is the author of this documentary.",
                                                       tags: ["Your branch", "Mysore"],
@@ -136,6 +137,7 @@ const familyTree = {
                                                     {
                                                       id: "shashidhar-govind-rao",
                                                       name: "Shashidhar",
+                                                      died: "2005",
                                                       subtitle: "Youngest son",
                                                       note: "Shashidhar passed away in 2005 and is remembered as a bachelor.",
                                                       tags: ["Passed 2005"],
@@ -175,13 +177,15 @@ const familyTree = {
                                             {
                                               id: "dattatraya-sitaram",
                                               name: "Dattatraya",
-                                              subtitle: "Second marriage",
+                                              subtitle: "Son of Sitaram's second marriage",
+                                              wife: { name: "Savitri Bai" },
                                               note: "Dattatraya spent most of his life in Harihar and worked for Mysore Kirloskar. His wife Savitri Bai was known before marriage as Sarala, of the Dev family of Sirsi. The handwritten chart marks his name with '-1984'.",
                                               tags: ["Harihar", "Mysore Kirloskar"],
                                               children: [
                                                 {
                                                   id: "shrikrishna",
                                                   name: "Shrikrishna Joshi",
+                                                  wife: { name: "Meena" },
                                                   subtitle: "Son of Dattatraya",
                                                   note: "Shrikrishna Joshi, son of Dattatraya and Savitri Bai, preserved the handwritten family tree and shared these memories. His wife Meena is from the Bondre family of Miraj. Their sons are Anup and Amol.",
                                                   tags: ["Family historian", "Oral history"],
@@ -189,13 +193,19 @@ const familyTree = {
                                                     {
                                                       id: "anup",
                                                       name: "Anup",
+                                                      wife: { name: "Meenal Kulkarni" },
                                                       note: "Anup married Meenal Kulkarni from Nagpur. They have a daughter, Janhvi, and a son, Rishabh. The family lives in New Jersey.",
                                                       children: [
                                                         { id: "janhvi", name: "Janhvi", subtitle: "Daughter of Anup", note: "Janhvi is the daughter of Anup and Meenal Kulkarni and the sister of Rishabh." },
                                                         { id: "rishabh", name: "Rishabh", subtitle: "Son of Anup", note: "Rishabh is the son of Anup and Meenal Kulkarni and the brother of Janhvi." },
                                                       ],
                                                     },
-                                                    { id: "amol", name: "Amol", note: "Amol, son of Shrikrishna and Meena, married Pratima Dongre from Siddapur." },
+                                                    {
+                                                      id: "amol",
+                                                      name: "Amol",
+                                                      wife: { name: "Pratima Dongre" },
+                                                      note: "Amol, son of Shrikrishna and Meena, married Pratima Dongre from Siddapur.",
+                                                    },
                                                   ],
                                                 },
                                               ],
@@ -255,10 +265,11 @@ const familyTree = {
   ],
 };
 
-const nodeWidth = 138;
-const nodeHeight = 64;
+const nodeWidth = 164;
+const nodeHeight = 74;
+const coupleHeight = 114;
 const siblingGap = 34;
-const levelGap = 118;
+const levelGap = 154;
 const graphPadding = 52;
 let selectedId = familyTree.id;
 let zoom = 0.55;
@@ -283,7 +294,8 @@ function layoutTree(person, depth = 0) {
     cursor += child.subtreeWidth + siblingGap;
     return shifted;
   });
-  return { ...person, children: positionedChildren, subtreeWidth, x: subtreeWidth / 2, y: depth * levelGap };
+  const height = person.wife ? coupleHeight : nodeHeight;
+  return { ...person, children: positionedChildren, subtreeWidth, height, x: subtreeWidth / 2, y: depth * levelGap };
 }
 
 function shiftTree(person, offsetX) {
@@ -303,6 +315,7 @@ function getMaxDepth(person) {
 }
 
 const people = flattenTree(familyTree);
+const nameCount = people.length + people.filter((person) => person.wife).length;
 
 function selectedPerson() {
   return people.find((person) => person.id === selectedId) || people[0];
@@ -313,14 +326,14 @@ function matchingIds() {
   if (!normalized) return new Set();
   return new Set(
     people
-      .filter((person) => [person.name, person.subtitle, person.note, ...person.tags, person.path.join(" ")].join(" ").toLowerCase().includes(normalized))
+      .filter((person) => [person.name, person.wife?.name, person.subtitle, person.note, ...person.tags, person.path.join(" ")].join(" ").toLowerCase().includes(normalized))
       .map((person) => person.id),
   );
 }
 
 function renderDetails() {
   const person = selectedPerson();
-  document.getElementById("selected-name").textContent = person.name;
+  document.getElementById("selected-name").textContent = person.wife ? `${person.name} & ${person.wife.name}` : person.name;
   document.getElementById("selected-subtitle").textContent = person.subtitle || "";
   document.getElementById("selected-note").textContent = person.note || "This name appears in the handwritten chart. More oral history can be added here as it is recovered.";
   document.getElementById("selected-path").textContent = person.path.join(" -> ");
@@ -331,6 +344,22 @@ function renderDetails() {
     span.textContent = tag;
     tags.appendChild(span);
   });
+}
+
+// Both partners can have born/died dates; married is shared by the couple.
+function lifeDates(person) {
+  const dates = [person.born && `b. ${person.born}`, person.died && `d. ${person.died}`].filter(Boolean);
+  return dates.length ? `<small class="life-dates">${escapeHtml(dates.join(" / "))}</small>` : "";
+}
+
+function cardContent(person) {
+  const lines = [`<span>${escapeHtml(person.name)}</span>`, lifeDates(person)];
+  if (person.subtitle) lines.push(`<small>${escapeHtml(person.subtitle)}</small>`);
+  if (person.wife) {
+    lines.push(`<span class="wife-name">Wife: ${escapeHtml(person.wife.name)}</span>`, lifeDates(person.wife));
+    if (person.married) lines.push(`<small>Married: ${escapeHtml(person.married)}</small>`);
+  }
+  return lines.join("");
 }
 
 function renderGraph() {
@@ -360,7 +389,7 @@ function renderGraph() {
   groups.forEach((parent) => {
     const children = parent.children || [];
     const startX = parent.x;
-    const startY = parent.y + nodeHeight;
+    const startY = parent.y + parent.height;
     const childTopY = children[0] ? children[0].y : startY;
     const branchY = startY + (childTopY - startY) * 0.48;
     const minChildX = Math.min(...children.map((child) => child.x));
@@ -375,7 +404,7 @@ function renderGraph() {
 
   nodes.forEach((person) => {
     const foreignObject = document.createElementNS("http://www.w3.org/2000/svg", "foreignObject");
-    foreignObject.setAttribute("height", nodeHeight);
+    foreignObject.setAttribute("height", person.height);
     foreignObject.setAttribute("width", nodeWidth);
     foreignObject.setAttribute("x", person.x - nodeWidth / 2);
     foreignObject.setAttribute("y", person.y);
@@ -383,7 +412,7 @@ function renderGraph() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `graph-card ${person.id === selectedId ? "selected" : ""} ${matches.has(person.id) ? "match" : ""}`;
-    button.innerHTML = `<span>${escapeHtml(person.name)}</span>${person.subtitle ? `<small>${escapeHtml(person.subtitle)}</small>` : ""}`;
+    button.innerHTML = cardContent(person);
     button.addEventListener("click", () => {
       selectedId = person.id;
       renderDetails();
@@ -395,7 +424,7 @@ function renderGraph() {
 
   container.innerHTML = "";
   container.appendChild(svg);
-  document.getElementById("tree-counter").textContent = query ? `${matches.size} matches` : `${people.length} names mapped`;
+  document.getElementById("tree-counter").textContent = query ? `${matches.size} matches` : `${nameCount} names mapped`;
 }
 
 function addPath(parent, d, className) {

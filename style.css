@@ -401,7 +401,7 @@ figcaption {
   color: var(--ink);
   cursor: pointer;
   font: inherit;
-  padding: 0.56rem 0.48rem;
+  padding: 0.25rem 0.375rem;
   text-align: center;
   transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
 }
@@ -422,10 +422,22 @@ figcaption {
 
 .graph-card small {
   display: block;
-  margin-top: 0.25rem;
+  margin-top: 0.125rem;
   color: var(--muted);
   font-size: 0.62rem;
   line-height: 1.1;
+}
+
+.graph-card .wife-name {
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid #d5e0da;
+  color: var(--leaf);
+}
+
+.graph-card .life-dates {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 .graph-card.selected {
