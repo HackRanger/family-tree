@@ -121,6 +121,7 @@ const familyTree = {
                                                         {
                                                           id: "abhijith-seetaram",
                                                           name: "Abhijit Seetaram",
+                                                          born: "1982",
                                                           subtitle: "Oldest son",
                                                           wife: { name: "Vijashree" },
                                                           married: "2016",
@@ -129,6 +130,7 @@ const familyTree = {
                                                         {
                                                           id: "avinash-seetaram",
                                                           name: "Avinash Seetaram",
+                                                          born: "1986",
                                                           subtitle: "Second son",
                                                           wife: { name: "Nandhi" },
                                                           married: "2018",
@@ -155,6 +157,7 @@ const familyTree = {
                                                         {
                                                           id: "subramanya",
                                                           name: "Subramanya",
+                                                          born: "1987",
                                                           subtitle: "Son of Umashankar; author",
                                                           wife: { name: "Anuradha Srinivasan" },
                                                           married: "2013",
@@ -174,6 +177,7 @@ const familyTree = {
                                                         {
                                                           id: "ritesh-joshi",
                                                           name: "Ritesh Joshi",
+                                                          born: "1996",
                                                           subtitle: "Son of Nagaraj",
                                                           wife: { name: "Haripallavi" },
                                                           married: "2026",
