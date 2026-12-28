@@ -113,7 +113,9 @@ const familyTree = {
                                                       id: "seetaram-govind-rao",
                                                       name: "Seetaram",
                                                       subtitle: "Oldest son",
-                                                      note: "Seetaram was Govind Rao's eldest child. His sons are Abhijit Seetaram and Avinash Seetaram.",
+                                                      wife: { name: "Meena" },
+                                                      married: "around 1981",
+                                                      note: "Seetaram, Govind Rao's eldest child, married Meena from Belagavi around 1981. His sons are Abhijit Seetaram and Avinash Seetaram.",
                                                       tags: ["Your branch", "Mysore"],
                                                       children: [
                                                         {
@@ -145,7 +147,9 @@ const familyTree = {
                                                       name: "Umashankar",
                                                       died: "July 2006",
                                                       subtitle: "Second son; father of Subramanya",
-                                                      note: "Umashankar, son of Govind Rao, passed away in July 2006. His son Subramanya is the author of this documentary.",
+                                                      wife: { name: "Manjula" },
+                                                      married: "1986",
+                                                      note: "Umashankar, son of Govind Rao, married Manjula from Chikamagalur in 1986. He passed away in July 2006. His son Subramanya is the author of this documentary.",
                                                       tags: ["Your branch", "Mysore"],
                                                       children: [
                                                         {
@@ -163,7 +167,9 @@ const familyTree = {
                                                       id: "nagaraja-govind-rao",
                                                       name: "Nagaraj",
                                                       subtitle: "Third son",
-                                                      note: "Nagaraj was Govind Rao's fourth child and the father of Ritesh Joshi.",
+                                                      wife: { name: "Sumitra" },
+                                                      married: "around 1995",
+                                                      note: "Nagaraj, Govind Rao's fourth child, married Sumitra from Teerthahalli around 1995. He is the father of Ritesh Joshi.",
                                                       children: [
                                                         {
                                                           id: "ritesh-joshi",
