@@ -135,6 +135,9 @@ const familyTree = {
                                                           wife: { name: "Nandhi" },
                                                           married: "2018",
                                                           note: "Avinash Seetaram married Nandhi from Mumbai in 2018.",
+                                                          children: [
+                                                            { id: "avyaan-joshi", name: "Avyaan Joshi", born: "2020", subtitle: "Son of Avinash Seetaram", note: "Avyaan Joshi is the son of Avinash Seetaram and grandson of Seetaram." },
+                                                          ],
                                                         },
                                                       ],
                                                     },
@@ -163,6 +166,10 @@ const familyTree = {
                                                           married: "2013",
                                                           note: "Subramanya married Anuradha Srinivasan from Mysore in 2013. He is the author and compiler of this family tree documentary.",
                                                           tags: ["Living archive", "Author"],
+                                                          children: [
+                                                            { id: "pradyumna", name: "Pradyumna", born: "2015", subtitle: "Child of Subramanya", note: "Pradyumna is the elder of Subramanya's two children and a grandchild of Umashankar." },
+                                                            { id: "manogna", name: "Manogna", born: "2020", subtitle: "Child of Subramanya", note: "Manogna is the younger of Subramanya's two children and a grandchild of Umashankar." },
+                                                          ],
                                                         },
                                                       ],
                                                     },
