@@ -937,6 +937,10 @@ figcaption {
   border: 1px solid var(--line);
 }
 
+.author-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .source-grid article {
   min-height: 220px;
   padding: 1.2rem;
