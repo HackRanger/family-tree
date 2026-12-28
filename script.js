@@ -113,7 +113,7 @@ const familyTree = {
                                                       id: "seetaram-govind-rao",
                                                       name: "Seetaram",
                                                       subtitle: "Oldest son",
-                                                      wife: { name: "Meena" },
+                                                      wife: { name: "Meena", hometown: "Belagavi" },
                                                       married: "around 1981",
                                                       note: "Seetaram, Govind Rao's eldest child, married Meena from Belagavi around 1981. His sons are Abhijit Seetaram and Avinash Seetaram.",
                                                       tags: ["Your branch", "Mysore"],
@@ -123,7 +123,7 @@ const familyTree = {
                                                           name: "Abhijit Seetaram",
                                                           born: "1982",
                                                           subtitle: "Oldest son",
-                                                          wife: { name: "Vijashree" },
+                                                          wife: { name: "Vijashree", hometown: "Mysore" },
                                                           married: "2016",
                                                           note: "Abhijit Seetaram married Vijashree from Mysore in 2016.",
                                                         },
@@ -132,7 +132,7 @@ const familyTree = {
                                                           name: "Avinash Seetaram",
                                                           born: "1986",
                                                           subtitle: "Second son",
-                                                          wife: { name: "Nandhi" },
+                                                          wife: { name: "Nandhi", hometown: "Mumbai" },
                                                           married: "2018",
                                                           note: "Avinash Seetaram married Nandhi from Mumbai in 2018.",
                                                           children: [
@@ -145,7 +145,7 @@ const familyTree = {
                                                       id: "pushpa-govind-rao",
                                                       name: "Pushpa",
                                                       subtitle: "Eldest daughter",
-                                                      husband: { name: "Ramesh Rao" },
+                                                      husband: { name: "Ramesh Rao", hometown: "Shimoga" },
                                                       married: "around 1975",
                                                       note: "Pushpa was Govind Rao's second child, born after Seetaram and before Umashankar. She married Ramesh Rao from Shimoga around 1975.",
                                                     },
@@ -154,7 +154,7 @@ const familyTree = {
                                                       name: "Umashankar",
                                                       died: "July 2006",
                                                       subtitle: "Second son; father of Subramanya",
-                                                      wife: { name: "Manjula" },
+                                                      wife: { name: "Manjula", hometown: "Chikamagalur" },
                                                       married: "1986",
                                                       note: "Umashankar, son of Govind Rao, married Manjula from Chikamagalur in 1986. He passed away in July 2006. His son Subramanya is the author of this documentary.",
                                                       tags: ["Your branch", "Mysore"],
@@ -164,7 +164,7 @@ const familyTree = {
                                                           name: "Subramanya",
                                                           born: "1987",
                                                           subtitle: "Son of Umashankar; author",
-                                                          wife: { name: "Anuradha Srinivasan" },
+                                                          wife: { name: "Anuradha Srinivasan", hometown: "Mysore" },
                                                           married: "2013",
                                                           note: "Subramanya married Anuradha Srinivasan from Mysore in 2013. He is the author and compiler of this family tree documentary.",
                                                           tags: ["Living archive", "Author"],
@@ -179,7 +179,7 @@ const familyTree = {
                                                       id: "nagaraja-govind-rao",
                                                       name: "Nagaraj",
                                                       subtitle: "Third son",
-                                                      wife: { name: "Sumitra" },
+                                                      wife: { name: "Sumitra", hometown: "Teerthahalli" },
                                                       married: "around 1995",
                                                       note: "Nagaraj, Govind Rao's fourth child, married Sumitra from Teerthahalli around 1995. He is the father of Ritesh Joshi.",
                                                       children: [
@@ -188,7 +188,7 @@ const familyTree = {
                                                           name: "Ritesh Joshi",
                                                           born: "1996",
                                                           subtitle: "Son of Nagaraj",
-                                                          wife: { name: "Haripallavi" },
+                                                          wife: { name: "Haripallavi", hometown: "Penukonda, Andhra Pradesh" },
                                                           married: "2026",
                                                           note: "Ritesh Joshi married Haripallavi from Penukonda, Andhra Pradesh, in 2026.",
                                                         },
@@ -198,7 +198,7 @@ const familyTree = {
                                                       id: "jayanti-govind-rao",
                                                       name: "Jayanti",
                                                       subtitle: "Second daughter",
-                                                      husband: { name: "Ananth Banavara" },
+                                                      husband: { name: "Ananth Banavara", hometown: "Chikamagalur" },
                                                       married: "2008",
                                                       note: "Jayanti was Govind Rao's fifth child, born after Nagaraj and before Shashidhar. She married Ananth Banavara from Chikamagalur in 2008.",
                                                     },
@@ -214,7 +214,7 @@ const familyTree = {
                                                       id: "sumati-govind-rao",
                                                       name: "Sumati",
                                                       subtitle: "Youngest daughter",
-                                                      husband: { name: "Muralidhar S" },
+                                                      husband: { name: "Muralidhar S", hometown: "Arasikere" },
                                                       married: "1996",
                                                       note: "Sumati was the youngest of Govind Rao's seven children, born after Shashidhar. She married Muralidhar S from Arasikere in 1996.",
                                                     },
@@ -254,14 +254,14 @@ const familyTree = {
                                               id: "dattatraya-sitaram",
                                               name: "Dattatraya",
                                               subtitle: "Son of Sitaram's second marriage",
-                                              wife: { name: "Savitri Bai" },
+                                              wife: { name: "Savitri Bai", hometown: "Sirsi" },
                                               note: "Dattatraya spent most of his life in Harihar and worked for Mysore Kirloskar. His wife Savitri Bai was known before marriage as Sarala, of the Dev family of Sirsi. The handwritten chart marks his name with '-1984'.",
                                               tags: ["Harihar", "Mysore Kirloskar"],
                                               children: [
                                                 {
                                                   id: "shrikrishna",
                                                   name: "Shrikrishna Joshi",
-                                                  wife: { name: "Meena" },
+                                                  wife: { name: "Meena", hometown: "Miraj" },
                                                   subtitle: "Son of Dattatraya",
                                                   note: "Shrikrishna Joshi, son of Dattatraya and Savitri Bai, preserved the handwritten family tree and shared these memories. His wife Meena is from the Bondre family of Miraj. Their sons are Anup and Amol.",
                                                   tags: ["Family historian", "Oral history"],
@@ -269,7 +269,7 @@ const familyTree = {
                                                     {
                                                       id: "anup",
                                                       name: "Anup",
-                                                      wife: { name: "Meenal Kulkarni" },
+                                                      wife: { name: "Meenal Kulkarni", hometown: "Nagpur" },
                                                       note: "Anup married Meenal Kulkarni from Nagpur. They have a daughter, Janhvi, and a son, Rishabh. The family lives in New Jersey.",
                                                       children: [
                                                         { id: "janhvi", name: "Janhvi", subtitle: "Daughter of Anup", note: "Janhvi is the daughter of Anup and Meenal Kulkarni and the sister of Rishabh." },
@@ -279,7 +279,7 @@ const familyTree = {
                                                     {
                                                       id: "amol",
                                                       name: "Amol",
-                                                      wife: { name: "Pratima Dongre" },
+                                                      wife: { name: "Pratima Dongre", hometown: "Siddapur" },
                                                       note: "Amol, son of Shrikrishna and Meena, married Pratima Dongre from Siddapur.",
                                                     },
                                                   ],
@@ -349,9 +349,9 @@ const familyTree = {
 
 const nodeWidth = 164;
 const nodeHeight = 74;
-const coupleHeight = 114;
+const coupleHeight = 140;
 const siblingGap = 34;
-const levelGap = 154;
+const levelGap = coupleHeight + 36;
 const graphPadding = 52;
 let selectedId = familyTree.id;
 let zoom = 0.55;
@@ -412,7 +412,11 @@ function matchingIds() {
   if (!normalized) return new Set();
   return new Set(
     people
-      .filter((person) => [person.name, spouseOf(person)?.name, person.subtitle, person.note, ...person.tags, person.path.join(" ")].join(" ").toLowerCase().includes(normalized))
+      .filter((person) => {
+        const spouse = spouseOf(person);
+        return [person.name, spouse?.name, spouse?.hometown, person.subtitle, person.note, ...person.tags, person.path.join(" ")]
+          .join(" ").toLowerCase().includes(normalized);
+      })
       .map((person) => person.id),
   );
 }
@@ -445,7 +449,9 @@ function cardContent(person) {
   const spouse = spouseOf(person);
   if (spouse) {
     const label = person.husband ? "Husband" : "Wife";
-    lines.push(`<span class="spouse-name">${label}: ${escapeHtml(spouse.name)}</span>`, lifeDates(spouse));
+    lines.push(`<span class="spouse-name">${label}: ${escapeHtml(spouse.name)}</span>`);
+    if (spouse.hometown) lines.push(`<small class="spouse-hometown">From ${escapeHtml(spouse.hometown)}</small>`);
+    lines.push(lifeDates(spouse));
     if (person.married) lines.push(`<small>Married: ${escapeHtml(person.married)}</small>`);
   }
   return lines.join("");

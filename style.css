@@ -435,6 +435,13 @@ figcaption {
   color: var(--leaf);
 }
 
+.graph-card .spouse-hometown {
+  color: #33433a;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
 .graph-card .life-dates {
   font-variant-numeric: tabular-nums;
   color: var(--ink);
