@@ -443,8 +443,16 @@ figcaption {
 }
 
 .graph-card .life-dates {
+  font-size: 0.8rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
+}
+
+#selected-dates p {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .graph-card.selected {

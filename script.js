@@ -83,8 +83,8 @@ const familyTree = {
                                           id: "sitaram",
                                           name: "Sitaram",
                                           subtitle: "Two marriages",
-                                          wife: { name: "Gangu Bhai" },
-                                          note: "Gangu Bhai was one of Sitaram's two wives. It is not yet known whether she was his first or second wife. According to his grandson Shrikrishna Joshi, Shankar was the only child of Sitaram's first marriage. Balakrishna, Sundar, Yamuna Bai, Shakuntala and Dattatraya were children of his second marriage. Both sisters were older than Dattatraya.",
+                                          wife: { name: "Gangu Bhai", label: "Second wife" },
+                                          note: "Gangu Bhai was Sitaram's second wife. Their children were Balakrishna, Sundar, Yamuna Bai, Shakuntala and Dattatraya. Both sisters were older than Dattatraya. According to Sitaram's grandson Shrikrishna Joshi, Shankar was the only child of Sitaram's first marriage.",
                                           tags: ["Kowad", "Oral history"],
                                           children: [
                                             {
@@ -365,7 +365,7 @@ const familyTree = {
 
 const nodeWidth = 164;
 const nodeHeight = 74;
-const coupleHeight = 156;
+const coupleHeight = 180;
 const siblingGap = 34;
 const levelGap = coupleHeight + 36;
 const graphPadding = 52;
@@ -442,6 +442,16 @@ function renderDetails() {
   const spouse = spouseOf(person);
   document.getElementById("selected-name").textContent = spouse ? `${person.name} & ${spouse.name}` : person.name;
   document.getElementById("selected-subtitle").textContent = person.subtitle || "";
+  const dates = document.getElementById("selected-dates");
+  dates.replaceChildren();
+  for (const member of [person, spouse]) {
+    if (!member || (!member.born && !member.died)) continue;
+    const row = document.createElement("p");
+    const name = document.createElement("strong");
+    name.textContent = member.name;
+    row.append(name, document.createElement("br"), dateLabels(member).join(" | "));
+    dates.appendChild(row);
+  }
   document.getElementById("selected-note").textContent = person.note || "This name appears in the handwritten chart. More oral history can be added here as it is recovered.";
   document.getElementById("selected-path").textContent = person.path.join(" -> ");
   const tags = document.getElementById("selected-tags");
@@ -454,9 +464,12 @@ function renderDetails() {
 }
 
 // Both partners can have born/died dates; married is shared by the couple.
+function dateLabels(person) {
+  return [person.born && `DOB: ${person.born}`, person.died && `Died: ${person.died}`].filter(Boolean);
+}
+
 function lifeDates(person) {
-  const dates = [person.born && `b. ${person.born}`, person.died && `d. ${person.died}`].filter(Boolean);
-  return dates.length ? `<small class="life-dates">${escapeHtml(dates.join(" / "))}</small>` : "";
+  return dateLabels(person).map((date) => `<small class="life-dates">${escapeHtml(date)}</small>`).join("");
 }
 
 function cardContent(person) {
@@ -464,11 +477,11 @@ function cardContent(person) {
   if (person.subtitle) lines.push(`<small>${escapeHtml(person.subtitle)}</small>`);
   const spouse = spouseOf(person);
   if (spouse) {
-    const label = person.husband ? "Husband" : "Wife";
-    lines.push(`<span class="spouse-name">${label}: ${escapeHtml(spouse.name)}</span>`);
+    const label = spouse.label || (person.husband ? "Husband" : "Wife");
+    lines.push(`<span class="spouse-name">${escapeHtml(label)}: ${escapeHtml(spouse.name)}</span>`);
+    lines.push(lifeDates(spouse));
     if (spouse.maidenName) lines.push(`<small>Maiden name: ${escapeHtml(spouse.maidenName)}</small>`);
     if (spouse.hometown) lines.push(`<small class="spouse-hometown">From ${escapeHtml(spouse.hometown)}</small>`);
-    lines.push(lifeDates(spouse));
     if (person.married) lines.push(`<small>Married: ${escapeHtml(person.married)}</small>`);
   }
   return lines.join("");
