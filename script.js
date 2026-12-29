@@ -83,7 +83,8 @@ const familyTree = {
                                           id: "sitaram",
                                           name: "Sitaram",
                                           subtitle: "Two marriages",
-                                          note: "According to his grandson Shrikrishna Joshi, Shankar was the only child of Sitaram's first marriage. Balakrishna, Sundar, Yamuna Bai, Shakuntala and Dattatraya were children of his second marriage. Both sisters were older than Dattatraya.",
+                                          wife: { name: "Gangu Bhai" },
+                                          note: "Gangu Bhai was one of Sitaram's two wives. It is not yet known whether she was his first or second wife. According to his grandson Shrikrishna Joshi, Shankar was the only child of Sitaram's first marriage. Balakrishna, Sundar, Yamuna Bai, Shakuntala and Dattatraya were children of his second marriage. Both sisters were older than Dattatraya.",
                                           tags: ["Kowad", "Oral history"],
                                           children: [
                                             {
@@ -101,22 +102,26 @@ const familyTree = {
                                             {
                                               id: "balakrishna",
                                               name: "Balakrishna",
-                                              subtitle: "Second marriage",
+                                              subtitle: "Son of Sitaram's second marriage",
+                                              wife: { name: "Sharadha Bhai" },
                                               note: "Balakrishna was a son of Sitaram's second marriage and the author's great-grandfather.",
                                               tags: ["Your branch", "Mysore"],
                                               children: [
                                                 {
                                                   id: "govind-rao",
                                                   name: "Govind Rao",
+                                                  born: "1925",
                                                   subtitle: "Your grandfather",
-                                                  wife: { name: "Vajaya Bhai", hometown: "Bidadi or Chanapatana" },
+                                                  wife: { name: "Vijaya Bhai", maidenName: "Padma Bhai", born: "1929", died: "2007", hometown: "Bidadi or Chanapatana" },
                                                   married: "around 1949",
-                                                  note: "Govind Rao married Vajaya Bhai around 1949. Family accounts place her hometown in either Bidadi or Chanapatana. Govind Rao moved to Mysore. His seven children, from eldest to youngest, were Seetaram, Pushpa, Umashankar, Nagaraj, Jayanti, Shashidhar and Sumati.",
+                                                  note: "Govind Rao married Padma Bhai around 1949 and gave her the name Vijaya Bhai. Family accounts place her hometown in either Bidadi or Chanapatana. Govind Rao moved to Mysore. His seven children, from eldest to youngest, were Seetaram, Pushpa, Umashankar, Nagaraj, Jayanti, Shashidhar and Sumati.",
                                                   tags: ["Your branch", "Mysore", "Added history"],
                                                   children: [
                                                     {
                                                       id: "seetaram-govind-rao",
                                                       name: "Seetaram",
+                                                      born: "1949",
+                                                      died: "2014",
                                                       subtitle: "Oldest son",
                                                       wife: { name: "Meena", hometown: "Belagavi" },
                                                       married: "around 1981",
@@ -149,6 +154,7 @@ const familyTree = {
                                                     {
                                                       id: "pushpa-govind-rao",
                                                       name: "Pushpa",
+                                                      born: "1953",
                                                       subtitle: "Eldest daughter",
                                                       husband: { name: "Ramesh Rao", hometown: "Shimoga" },
                                                       married: "around 1975",
@@ -157,6 +163,7 @@ const familyTree = {
                                                     {
                                                       id: "umashankar",
                                                       name: "Umashankar",
+                                                      born: "1955",
                                                       died: "July 2006",
                                                       subtitle: "Second son; father of Subramanya",
                                                       wife: { name: "Manjula", hometown: "Chikamagalur" },
@@ -183,6 +190,7 @@ const familyTree = {
                                                     {
                                                       id: "nagaraja-govind-rao",
                                                       name: "Nagaraj",
+                                                      born: "1957",
                                                       subtitle: "Third son",
                                                       wife: { name: "Sumitra", hometown: "Teerthahalli" },
                                                       married: "around 1995",
@@ -202,6 +210,7 @@ const familyTree = {
                                                     {
                                                       id: "jayanti-govind-rao",
                                                       name: "Jayanti",
+                                                      born: "1960",
                                                       subtitle: "Second daughter",
                                                       husband: { name: "Ananth Banavara", hometown: "Chikamagalur" },
                                                       married: "2008",
@@ -210,14 +219,16 @@ const familyTree = {
                                                     {
                                                       id: "shashidhar-govind-rao",
                                                       name: "Shashidhar",
-                                                      died: "2005",
+                                                      born: "1964",
+                                                      died: "2003",
                                                       subtitle: "Youngest son",
-                                                      note: "Shashidhar passed away in 2005 and is remembered as a bachelor.",
-                                                      tags: ["Passed 2005"],
+                                                      note: "Shashidhar passed away in 2003 and is remembered as a bachelor.",
+                                                      tags: ["Passed 2003"],
                                                     },
                                                     {
                                                       id: "sumati-govind-rao",
                                                       name: "Sumati",
+                                                      born: "1968",
                                                       subtitle: "Youngest daughter",
                                                       husband: { name: "Muralidhar S", hometown: "Arasikere" },
                                                       married: "1996",
@@ -354,7 +365,7 @@ const familyTree = {
 
 const nodeWidth = 164;
 const nodeHeight = 74;
-const coupleHeight = 140;
+const coupleHeight = 156;
 const siblingGap = 34;
 const levelGap = coupleHeight + 36;
 const graphPadding = 52;
@@ -419,7 +430,7 @@ function matchingIds() {
     people
       .filter((person) => {
         const spouse = spouseOf(person);
-        return [person.name, spouse?.name, spouse?.hometown, person.subtitle, person.note, ...person.tags, person.path.join(" ")]
+        return [person.name, spouse?.name, spouse?.maidenName, spouse?.hometown, person.subtitle, person.note, ...person.tags, person.path.join(" ")]
           .join(" ").toLowerCase().includes(normalized);
       })
       .map((person) => person.id),
@@ -455,6 +466,7 @@ function cardContent(person) {
   if (spouse) {
     const label = person.husband ? "Husband" : "Wife";
     lines.push(`<span class="spouse-name">${label}: ${escapeHtml(spouse.name)}</span>`);
+    if (spouse.maidenName) lines.push(`<small>Maiden name: ${escapeHtml(spouse.maidenName)}</small>`);
     if (spouse.hometown) lines.push(`<small class="spouse-hometown">From ${escapeHtml(spouse.hometown)}</small>`);
     lines.push(lifeDates(spouse));
     if (person.married) lines.push(`<small>Married: ${escapeHtml(person.married)}</small>`);
